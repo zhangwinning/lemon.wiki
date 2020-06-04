@@ -1,0 +1,14 @@
+参考文章 https://bugs.chromium.org/p/v8/issues/detail?id=9352
+
+在 gn 文件中，编译配置文件
+```
+args.gn for macOS is
+
+is_component_build = false
+is_debug = false
+target_cpu = "x64"
+use_custom_libcxx = false
+v8_monolithic = true
+v8_use_external_startup_data = false
+symbol_level = 0    // 这个 options 是什么意思，不清楚，但是它是 v8_monolithic.a 变小的关键，不用这个 options 这个文件编译的就会变大。
+```
